@@ -1,0 +1,62 @@
+1. Introduction to BLOB(Binary Large Object)
+Why BLOBs are used
+Examples of data stored in BLOBs:
+*Images
+*Videos
+*Audio files
+*PDF and document files
+
+2. BLOB in Databases
+*Difference between:
+  BLOB
+  CLOB
+*Common databases supporting BLOB:
+  MySQL
+  Oracle
+  PostgreSQL
+*BLOB data types in MySQL:
+  TINYBLOB
+  BLOB
+  MEDIUMBLOB
+  LONGBLOB
+
+3. Java JDBC and BLOB
+*JDBC overview
+*Required packages:
+  java.sql.*
+  java.io.*
+
+4. Inserting BLOB into Database (Example):
+FileInputStream fis = new FileInputStream("image.jpg");
+PreparedStatement ps = con.prepareStatement(
+    "INSERT INTO images VALUES(?, ?)"
+);
+ps.setInt(1, 101);
+ps.setBinaryStream(2, fis, fis.available());
+ps.executeUpdate();
+
+5. Retrieving BLOB from Database (Example):
+PreparedStatement ps = con.prepareStatement(
+    "SELECT image FROM images WHERE id = ?"
+);
+ps.setInt(1, 101);
+ResultSet rs = ps.executeQuery();
+
+if (rs.next()) {
+    Blob blob = rs.getBlob(1);
+    byte[] data = blob.getBytes(1, (int) blob.length());
+    FileOutputStream fos = new FileOutputStream("output.jpg");
+    fos.write(data);
+    fos.close();
+}
+
+
+6. Advantages of BLOB
+*Secure storage of binary data
+*Centralized data management
+*Supports large file sizes
+
+7. Disadvantages of BLOB
+*Increased database size
+*Performance overhead
+*Slower access compared to file systems
